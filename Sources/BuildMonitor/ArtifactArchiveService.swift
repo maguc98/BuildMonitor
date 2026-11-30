@@ -146,89 +146,104 @@ struct ArtifactFilePreviewView: View {
     }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 22) {
-                Spacer(minLength: 28)
-
-                ZStack {
-                    Circle()
-                        .fill(LinearGradient(colors: [Palette.blue.opacity(0.13), Color.purple.opacity(0.08)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .frame(width: 136, height: 136)
-                    Circle().stroke(Palette.blue.opacity(0.12), lineWidth: 1).frame(width: 116, height: 116)
-                    Image(systemName: fileIcon)
-                        .font(.system(size: 48, weight: .medium))
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(Palette.blue)
+        Group {
+            if let text {
+                ScrollView(showsIndicators: false) {
+                    Text(text)
+                        .font(.system(size: 12, design: .monospaced))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding()
+                        .motionAppear(0.03)
                 }
-                .padding(.top, 16)
+            } else {
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 22) {
+                        Spacer(minLength: 28)
+                        ZStack {
+                            Circle()
+                                .fill(LinearGradient(colors: [Palette.blue.opacity(0.13), Color.purple.opacity(0.08)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                                .frame(width: 136, height: 136)
+                            Circle().stroke(Palette.blue.opacity(0.12), lineWidth: 1).frame(width: 116, height: 116)
+                            Image(systemName: fileIcon)
+                                .font(.system(size: 48, weight: .medium))
+                                .symbolRenderingMode(.hierarchical)
+                                .foregroundStyle(Palette.blue)
+                        }
+                        .padding(.top, 16)
 
-                VStack(spacing: 8) {
-                    Text("文件已准备好分享")
-                        .font(.system(size: 23, weight: .bold, design: .rounded))
-                        .foregroundStyle(Palette.ink)
-                    Text(fileURL.lastPathComponent)
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(Palette.secondary)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(3)
-                        .textSelection(.enabled)
-                    HStack(spacing: 8) {
-                        Label(fileTypeLabel, systemImage: "doc")
-                        Text("·")
-                        Text(ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file))
-                    }
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(Palette.secondary)
-                    .padding(.top, 2)
-                }
-                .padding(.horizontal, 18)
+                        VStack(spacing: 8) {
+                            Text("文件已准备好分享")
+                                .font(.system(size: 23, weight: .bold, design: .rounded))
+                                .foregroundStyle(Palette.ink)
+                            Text(fileURL.lastPathComponent)
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(Palette.secondary)
+                                .multilineTextAlignment(.center)
+                                .lineLimit(3)
+                                .textSelection(.enabled)
+                            HStack(spacing: 8) {
+                                Label(fileTypeLabel, systemImage: "doc")
+                                Text("·")
+                                Text(ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file))
+                            }
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(Palette.secondary)
+                            .padding(.top, 2)
+                        }
+                        .padding(.horizontal, 18)
 
-                ShareLink(item: fileURL) {
-                    HStack(spacing: 12) {
-                        Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 20, weight: .bold))
-                        Text("分享文件")
-                            .font(.system(size: 17, weight: .bold, design: .rounded))
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                            .font(.system(size: 14, weight: .bold))
-                            .opacity(0.85)
-                    }
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 22)
-                    .frame(maxWidth: .infinity, minHeight: 62)
-                    .background(LinearGradient(colors: [Palette.blue, Color(red: 0.32, green: 0.48, blue: 0.96)], startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .shadow(color: Palette.blue.opacity(0.24), radius: 16, y: 8)
-                }
-                .buttonStyle(.plain)
-                .padding(.horizontal, 20)
-
-                VStack(spacing: 8) {
-                    Text("发送到其他 App，或保存到「文件」")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(Palette.secondary)
-                    Text("此文件类型不支持在应用内预览，但可以正常导出和分享。")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Palette.secondary.opacity(0.8))
-                        .multilineTextAlignment(.center)
-                }
-                .padding(.horizontal, 22)
-
-                if let previewError {
-                    Text(previewError)
-                        .font(.system(size: 11))
-                        .foregroundStyle(Palette.danger)
-                        .padding(12)
-                        .glassCard(14)
+                        ShareLink(item: fileURL) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "square.and.arrow.up")
+                                    .font(.system(size: 20, weight: .bold))
+                                Text("分享文件")
+                                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.system(size: 14, weight: .bold))
+                                    .opacity(0.85)
+                            }
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 22)
+                            .frame(maxWidth: .infinity, minHeight: 62)
+                            .background(LinearGradient(colors: [Palette.blue, Color(red: 0.32, green: 0.48, blue: 0.96)], startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                            .shadow(color: Palette.blue.opacity(0.24), radius: 16, y: 8)
+                        }
+                        .buttonStyle(.plain)
                         .padding(.horizontal, 20)
-                }
 
-                Spacer(minLength: 24)
+                        VStack(spacing: 8) {
+                            Text("发送到其他 App，或保存到「文件」")
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(Palette.secondary)
+                            Text("此文件类型不支持在应用内预览，但可以正常导出和分享。")
+                                .font(.system(size: 10))
+                                .foregroundStyle(Palette.secondary.opacity(0.8))
+                                .multilineTextAlignment(.center)
+                        }
+                        .padding(.horizontal, 22)
+
+                        if let previewError {
+                            Text(previewError)
+                                .font(.system(size: 11))
+                                .foregroundStyle(Palette.danger)
+                                .padding(12)
+                                .glassCard(14)
+                                .padding(.horizontal, 20)
+                        }
+                        Spacer(minLength: 24)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 420)
+                }
             }
-            .frame(maxWidth: .infinity, minHeight: 420)
         }
         .navigationTitle(fileURL.lastPathComponent)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: fileURL) { Image(systemName: "square.and.arrow.up") }
+            }
+        }
         .onAppear(perform: loadFileInfo)
     }
 
